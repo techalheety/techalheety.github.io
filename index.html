@@ -119,6 +119,9 @@
   .see-all:hover { background: var(--green-tint); }
   .teaser-bar:focus-visible, .quick a:focus-visible, .see-all:focus-visible { outline: 3px solid var(--green-dark); outline-offset: 2px; }
   #courses { scroll-margin-top: 12px; }
+  .course[data-group] { scroll-margin-top: 16px; transition: box-shadow .5s; }
+  .course.lit { box-shadow: 0 0 0 3px var(--green-dark), 0 0 18px 4px rgba(143,174,44,.5); }
+  @media (prefers-reduced-motion: reduce) { .course[data-group] { transition: none; } .course.lit { box-shadow: 0 0 0 3px var(--green-dark); } }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   .channel { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 16px; }
   .subs { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border-radius: 12px; background: #fdeceb; border: 1px solid #f5c6c2; color: #8f130c; font-size: 15px; }
@@ -195,12 +198,12 @@
       <span class="bar-text" data-t="teaserTitle">تعلّم مجاناً مع كورساتنا</span>
       <span aria-hidden="true">↓</span></a></h2>
     <p class="teaser-stats" id="course-stats"><bdi dir="ltr">17</bdi> كورس • أكثر من <bdi dir="ltr">600</bdi> فيديو على القناة</p>
-    <!-- Same links as the cards c1, c3, c6 and c9 below. -->
+    <!-- Each chip goes to the first card of its group (the id) and lights up every card with that data-group. -->
     <ul class="quick">
-      <li><a href="https://youtube.com/playlist?list=PL62FigrKPb93knJ4CVUnXWb0b27C-hg0V" target="_blank" rel="noopener" data-t="q1">كلاسيك كنترول</a></li>
-      <li><a href="https://youtube.com/playlist?list=PL62FigrKPb933XfAFnzTWot88m9ZirKhp" target="_blank" rel="noopener" data-t="q2"><bdi dir="ltr">PLC</bdi></a></li>
-      <li><a href="https://youtube.com/playlist?list=PL62FigrKPb91r-z5L8RSu3Gmde7Qf1lyC" target="_blank" rel="noopener" data-t="q3"><bdi dir="ltr">AutoCAD Electrical</bdi></a></li>
-      <li><a href="https://youtube.com/playlist?list=PL62FigrKPb91SRGAi9qlKmvgF5MD4ecoE" target="_blank" rel="noopener" data-t="q4">سكادا</a></li>
+      <li><a href="#classic" data-t="q1">كلاسيك كنترول</a></li>
+      <li><a href="#plc" data-t="q2"><bdi dir="ltr">PLC</bdi></a></li>
+      <li><a href="#autocad" data-t="q3"><bdi dir="ltr">AutoCAD Electrical</bdi></a></li>
+      <li><a href="#scada" data-t="q4">سكادا</a></li>
     </ul>
     <a class="see-all" href="#courses"><span data-t="seeAll">شوف كل الكورسات</span> <span aria-hidden="true">↓</span></a>
   </section>
@@ -223,7 +226,7 @@
     </div>
     <!-- Playlists of youtube.com/@a_r_94. Titles: c1…c11 (main) and m1…m6 (more) in TEXT below; video counts: data-videos. -->
     <ul class="courses">
-      <li class="course">
+      <li class="course" id="classic" data-group="classic">
         <div class="course-text">
           <h3 id="c1" data-t="c1">كورس الكلاسيك كنترول</h3>
           <span class="count" data-videos="57"><bdi dir="ltr">57</bdi> فيديو</span>
@@ -238,35 +241,35 @@
         </div>
         <a class="watch" id="c2-w" href="https://youtube.com/playlist?list=PLPzWU5e8K0s4&amp;si=IggTBIYYWpC64Hab" target="_blank" rel="noopener" aria-labelledby="c2-w c2" data-t="watch">شاهد</a>
       </li>
-      <li class="course">
+      <li class="course" id="plc" data-group="plc">
         <div class="course-text">
           <h3 id="c3" data-t="c3">كورس <bdi dir="ltr">PLC</bdi> – المستوى&nbsp;الأول (للمبتدئين)</h3>
           <span class="count" data-videos="32"><bdi dir="ltr">32</bdi> فيديو</span>
         </div>
         <a class="watch" id="c3-w" href="https://youtube.com/playlist?list=PL62FigrKPb933XfAFnzTWot88m9ZirKhp" target="_blank" rel="noopener" aria-labelledby="c3-w c3" data-t="watch">شاهد</a>
       </li>
-      <li class="course">
+      <li class="course" data-group="plc">
         <div class="course-text">
           <h3 id="c4" data-t="c4">كورس <bdi dir="ltr">PLC</bdi> – المستوى&nbsp;الثاني</h3>
           <span class="count" data-videos="77"><bdi dir="ltr">77</bdi> فيديو</span>
         </div>
         <a class="watch" id="c4-w" href="https://youtube.com/playlist?list=PL62FigrKPb91ieF2sedIvkd24TxImGef8" target="_blank" rel="noopener" aria-labelledby="c4-w c4" data-t="watch">شاهد</a>
       </li>
-      <li class="course">
+      <li class="course" data-group="plc">
         <div class="course-text">
           <h3 id="c5" data-t="c5">كورس <bdi dir="ltr">PLC</bdi> – المستوى&nbsp;الثالث</h3>
           <span class="count" data-videos="93"><bdi dir="ltr">93</bdi> فيديو</span>
         </div>
         <a class="watch" id="c5-w" href="https://youtube.com/playlist?list=PL62FigrKPb90TChylolOVEzVY7wb_5EM7" target="_blank" rel="noopener" aria-labelledby="c5-w c5" data-t="watch">شاهد</a>
       </li>
-      <li class="course">
+      <li class="course" id="autocad" data-group="autocad">
         <div class="course-text">
           <h3 id="c6" data-t="c6"><bdi dir="ltr">AutoCAD Electrical</bdi> – المستوى&nbsp;الأول</h3>
           <span class="count" data-videos="49"><bdi dir="ltr">49</bdi> فيديو</span>
         </div>
         <a class="watch" id="c6-w" href="https://youtube.com/playlist?list=PL62FigrKPb91r-z5L8RSu3Gmde7Qf1lyC" target="_blank" rel="noopener" aria-labelledby="c6-w c6" data-t="watch">شاهد</a>
       </li>
-      <li class="course">
+      <li class="course" data-group="autocad">
         <div class="course-text">
           <h3 id="c7" data-t="c7"><bdi dir="ltr">AutoCAD Electrical</bdi> – المستوى&nbsp;الثاني</h3>
           <span class="count" data-videos="8"><bdi dir="ltr">8</bdi> فيديوهات</span>
@@ -280,14 +283,14 @@
         </div>
         <a class="watch" id="c8-w" href="https://youtube.com/playlist?list=PL62FigrKPb92MTUszkZfe8_Mw3cNqNhVN" target="_blank" rel="noopener" aria-labelledby="c8-w c8" data-t="watch">شاهد</a>
       </li>
-      <li class="course">
+      <li class="course" id="scada" data-group="scada">
         <div class="course-text">
           <h3 id="c9" data-t="c9">كورس سكادا – المستوى&nbsp;الأول</h3>
           <span class="count" data-videos="16"><bdi dir="ltr">16</bdi> فيديو</span>
         </div>
         <a class="watch" id="c9-w" href="https://youtube.com/playlist?list=PL62FigrKPb91SRGAi9qlKmvgF5MD4ecoE" target="_blank" rel="noopener" aria-labelledby="c9-w c9" data-t="watch">شاهد</a>
       </li>
-      <li class="course">
+      <li class="course" data-group="scada">
         <div class="course-text">
           <h3 id="c10" data-t="c10">كورس سكادا – المستوى&nbsp;الثاني</h3>
           <span class="count" data-videos="15"><bdi dir="ltr">15</bdi> فيديو</span>
@@ -643,6 +646,28 @@
     try { localStorage.setItem("ccs-lang", lang); } catch (err) {}
     applyLang(lang);
   });
+
+  // #classic, #plc, #autocad and #scada (the chips, or a shared link): the browser scrolls to the group's first card,
+  // and this lights up the group's cards for about 2 seconds, one group at a time.
+  (function () {
+    var timer;
+    function light() {
+      var cards = document.querySelectorAll("[data-group]");
+      var group = location.hash.slice(1);
+      clearTimeout(timer);
+      for (var i = 0; i < cards.length; i++) cards[i].classList.toggle("lit", cards[i].getAttribute("data-group") === group);
+      timer = setTimeout(function () {
+        for (var j = 0; j < cards.length; j++) cards[j].classList.remove("lit");
+      }, 2200);
+    }
+    window.addEventListener("hashchange", light);
+    window.addEventListener("load", light);
+    // Pressing the same chip again does not change the address, so it needs its own call.
+    document.querySelector(".quick").addEventListener("click", function (e) {
+      var a = e.target.closest("a");
+      if (a && a.hash === location.hash) light();
+    });
+  })();
 
   // site.json holds the subscribers, downloads, version and channel videos; ?t= skips every cache. Until it loads, or if it fails, the page keeps
   // the last known values written above.

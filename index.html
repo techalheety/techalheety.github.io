@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
   // Pick the language before the page paints: a manual choice wins, then the device / browser
-  // languages (any "ar…" → Arabic), otherwise English.
+  // languages (any "ar…" → Arabic, else the first of English / Swedish / French), otherwise English.
   (function () {
     var lang = null;
     try { lang = localStorage.getItem("ccs-lang"); } catch (e) {}
-    if (lang !== "ar" && lang !== "en") {
+    if (!/^(ar|en|sv|fr)$/.test(lang || "")) {
       var prefs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]);
-      lang = "en";
-      for (var i = 0; i < prefs.length; i++) if (String(prefs[i]).toLowerCase().indexOf("ar") === 0) { lang = "ar"; break; }
+      var codes = [];
+      for (var i = 0; i < prefs.length; i++) codes.push(String(prefs[i]).toLowerCase().split("-")[0]);
+      lang = codes.indexOf("ar") >= 0 ? "ar" : codes.filter(function (c) { return /^(en|sv|fr)$/.test(c); })[0] || "en";
     }
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
@@ -77,6 +78,8 @@
   .downloads { margin: 10px auto 0; display: flex; width: max-content; max-width: 100%; height: 26px; border-radius: 999px; overflow: hidden; border: 1px solid #dfe9b8; }
   .downloads .dl-label { display: flex; align-items: center; padding: 0 12px; background: var(--brown); color: #f5efe9; font-size: 13px; font-weight: 600; white-space: nowrap; }
   .downloads .dl-num { display: flex; align-items: center; padding: 0 12px; background: var(--green); color: var(--brown); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; direction: ltr; min-width: 36px; justify-content: center; }
+  .downloads + .downloads { margin-top: 8px; }
+  .downloads .dl-num.community { direction: inherit; }
   .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px; border-radius: 999px; background: var(--green-tint); border: 1px solid #dfe9b8; font-size: 14px; color: #3f4a1a; }
   .chip b { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
   .small { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
@@ -97,15 +100,64 @@
   }
   .soc:hover { filter: brightness(1.08); }
   .soc svg { flex: none; }
+  .soc.wa { flex-wrap: wrap; gap: 0 8px; }
+  .soc .num { white-space: nowrap; font-size: 14px; line-height: 1.4; }
   .yt { background: #e62117; } .tg { background: #229ed9; } .wa { background: #1fa855; }
   .ig { background: linear-gradient(45deg, #f09433, #dc2743 50%, #bc1888); } .tt { background: #111; } .fb { background: #1877f2; }
+  .teaser { text-align: center; padding: 14px 18px 16px; background: #fffdfb; border: 1px solid var(--line); border-radius: 16px; margin: 0 auto 22px; }
+  .teaser h2 { margin: 0 0 8px; }
+  .teaser-bar { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 440px; margin: 0 auto; min-height: 44px; padding: 6px 14px; border-radius: 10px; background: #e62117; color: #fff; font-size: 17px; line-height: 1.3; font-weight: 700; text-decoration: none; cursor: pointer; transition: background .15s, transform .08s; }
+  .teaser-bar svg { flex: none; }
+  .teaser-bar .bar-text { flex: 1; min-width: 0; }
+  .teaser-bar:hover { background: #c51a11; }
+  .teaser-bar:active { background: #a8140c; transform: translateY(1px); }
+  .teaser-stats { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+  .quick { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .quick a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 14px; border-radius: 999px; background: var(--green-tint); border: 1px solid #dfe9b8; color: #3f4a1a; font-size: 14px; font-weight: 600; text-decoration: none; }
+  .quick a:hover { border-color: var(--green-dark); }
+  .see-all { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 16px; border-radius: 10px; color: var(--brown); font-size: 15px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--green-dark); text-underline-offset: 5px; }
+  .see-all:hover { background: var(--green-tint); }
+  .teaser-bar:focus-visible, .quick a:focus-visible, .see-all:focus-visible { outline: 3px solid var(--green-dark); outline-offset: 2px; }
+  #courses { scroll-margin-top: 12px; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  .channel { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 16px; }
+  .subs { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border-radius: 12px; background: #fdeceb; border: 1px solid #f5c6c2; color: #8f130c; font-size: 15px; }
+  .subs svg, .subscribe svg { flex: none; }
+  .subscribe { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 6px 20px; border-radius: 12px; background: #d91a10; color: #fff; font-weight: 700; font-size: 16px; text-decoration: none; }
+  .subscribe:hover { background: #b9150d; }
+  .courses { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .course { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fffdfb; }
+  .course:hover { border-color: var(--green-dark); }
+  .course.ours { border: 2px solid var(--green-dark); background: var(--green-tint); padding: 11px 13px; }
+  .course-text { flex: 1; min-width: 0; }
+  .course:last-child:nth-child(odd) { grid-column: 1 / -1; } /* no gap beside an odd last card */
+  .more-title { margin: 22px 0 10px; font-size: 16px; color: var(--brown); }
+  .course h3, .course h4 { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
+  .course .count { display: block; font-size: 13px; color: var(--muted); }
+  .badge { display: inline-block; margin-bottom: 4px; padding: 1px 10px; border-radius: 999px; background: var(--brown); color: var(--green); font-size: 12px; font-weight: 700; }
+  .watch { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 4px 16px; border-radius: 10px; background: var(--brown); color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
+  .watch::after { content: ""; position: absolute; inset: 0; border-radius: 12px; } /* the whole card opens the playlist */
+  .course:hover .watch { background: #5c463e; }
+  .watch:focus-visible, .subscribe:focus-visible { outline: 3px solid var(--green-dark); outline-offset: 2px; }
+  bdi { unicode-bidi: isolate; }
   .num { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
   footer { text-align: center; color: var(--muted); font-size: 13px; padding: 10px 16px 32px; }
   @media (max-width: 480px) {
     .hero { padding: 54px 16px 34px; }
     .card { margin-top: 18px; }
     .card, section.box { padding: 18px 16px; border-radius: 14px; }
-    .logo { width: 92px; height: 92px; }
+    .logo { width: 80px; height: 80px; margin-bottom: 12px; }
+    .hero { padding-top: 62px; padding-bottom: 22px; }
+    .lead { margin-top: 10px; }
+    .card { margin-top: 14px; margin-bottom: 14px; }
+    .lang-switch button { padding: 7px 10px; }
+    .channel { gap: 8px; }
+    .subs { padding: 6px 10px; gap: 6px; font-size: 14px; }
+    .subscribe { padding: 6px 10px; gap: 6px; font-size: 15px; }
+    .channel svg { width: 18px; height: 18px; }
+  }
+  @media (max-width: 640px) {
+    .courses { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
 </head>
@@ -114,6 +166,8 @@
   <div class="lang-switch" role="group" aria-label="Language / اللغة">
     <button type="button" data-lang="ar" lang="ar">العربية</button>
     <button type="button" data-lang="en" lang="en">English</button>
+    <button type="button" data-lang="sv" lang="sv">Svenska</button>
+    <button type="button" data-lang="fr" lang="fr">Français</button>
   </div>
   <img class="logo" src="logo.png" alt="" width="112" height="112">
   <h1><span data-t="name">محاكي دوائر السيطرة الكهربائية</span><span class="sub" data-t="sub">Control Circuit Simulator</span></h1>
@@ -127,12 +181,29 @@
       <span data-t="download">تحميل البرنامج</span>
     </a>
     <div class="meta">
-      <span class="chip"><span data-t="version">الإصدار</span> <b id="ver">…</b></span>
+      <span class="chip"><span data-t="version">الإصدار</span> <b id="ver">1.4.6</b></span>
       <span class="chip" data-t="windows">ويندوز 10 / 11 (64 بت)</span>
     </div>
-    <div class="downloads"><span class="dl-label" data-t="downloads">عدد التحميلات</span><span class="dl-num" id="dl-count">…</span></div>
+    <div class="downloads"><span class="dl-label" data-t="downloads">عدد التحميلات</span><span class="dl-num" id="dl-count">4,752</span></div>
+    <div class="downloads"><span class="dl-label" data-t="learners">المستفيدون من الكورسات</span><span class="dl-num community" data-community><span>أكثر من <bdi dir="ltr">97</bdi> ألف</span></span></div>
     <p class="small" data-t="free">مجاني للتجربة، والتحديثات تصل تلقائياً داخل البرنامج.</p>
   </div>
+
+  <section class="teaser" aria-labelledby="teaser-h">
+    <h2 id="teaser-h"><a class="teaser-bar" href="#courses" aria-label="تعلّم مجاناً مع كورساتنا - شوف كل الكورسات">
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#e62117" d="M9.8 15.1V8.9l5.4 3.1z"/></svg>
+      <span class="bar-text" data-t="teaserTitle">تعلّم مجاناً مع كورساتنا</span>
+      <span aria-hidden="true">↓</span></a></h2>
+    <p class="teaser-stats" id="course-stats"><bdi dir="ltr">17</bdi> كورس • أكثر من <bdi dir="ltr">600</bdi> فيديو على القناة</p>
+    <!-- Same links as the cards c1, c3, c6 and c9 below. -->
+    <ul class="quick">
+      <li><a href="https://youtube.com/playlist?list=PL62FigrKPb93knJ4CVUnXWb0b27C-hg0V" target="_blank" rel="noopener" data-t="q1">كلاسيك كنترول</a></li>
+      <li><a href="https://youtube.com/playlist?list=PL62FigrKPb933XfAFnzTWot88m9ZirKhp" target="_blank" rel="noopener" data-t="q2"><bdi dir="ltr">PLC</bdi></a></li>
+      <li><a href="https://youtube.com/playlist?list=PL62FigrKPb91r-z5L8RSu3Gmde7Qf1lyC" target="_blank" rel="noopener" data-t="q3"><bdi dir="ltr">AutoCAD Electrical</bdi></a></li>
+      <li><a href="https://youtube.com/playlist?list=PL62FigrKPb91SRGAi9qlKmvgF5MD4ecoE" target="_blank" rel="noopener" data-t="q4">سكادا</a></li>
+    </ul>
+    <a class="see-all" href="#courses"><span data-t="seeAll">شوف كل الكورسات</span> <span aria-hidden="true">↓</span></a>
+  </section>
 
   <section class="box" aria-labelledby="warn-h">
     <h2 id="warn-h" data-t="warnTitle">إذا ظهر تحذير من ويندوز أو المتصفح</h2>
@@ -142,6 +213,140 @@
       <li data-t="step3">ثم اضغط <span class="kbd">Run anyway</span> (التشغيل على أي حال) وأكمل التثبيت.</li>
     </ol>
     <p class="small" data-t="warnWhy">يظهر هذا التحذير لأن البرنامج جديد وغير منتشر بعد، وهو آمن ومن المصدر الرسمي.</p>
+  </section>
+
+  <section class="box" id="courses" aria-labelledby="courses-h">
+    <h2 id="courses-h" data-t="coursesTitle">تعلّم مع كورساتنا</h2>
+    <div class="channel">
+      <span class="subs"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#d91a10" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#fff" d="M9.8 15.1V8.9l5.4 3.1z"/></svg><b data-community><span>أكثر من <bdi dir="ltr">97</bdi> ألف</span></b> <span data-t="subscribers">مشترك</span></span>
+      <a class="subscribe" href="https://www.youtube.com/@a_r_94?sub_confirmation=1" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#d91a10" d="M9.8 15.1V8.9l5.4 3.1z"/></svg><span data-t="subscribe">اشترك بالقناة</span></a>
+    </div>
+    <!-- Playlists of youtube.com/@a_r_94. Titles: c1…c11 (main) and m1…m6 (more) in TEXT below; video counts: data-videos. -->
+    <ul class="courses">
+      <li class="course">
+        <div class="course-text">
+          <h3 id="c1" data-t="c1">كورس الكلاسيك كنترول</h3>
+          <span class="count" data-videos="57"><bdi dir="ltr">57</bdi> فيديو</span>
+        </div>
+        <a class="watch" id="c1-w" href="https://youtube.com/playlist?list=PL62FigrKPb93knJ4CVUnXWb0b27C-hg0V" target="_blank" rel="noopener" aria-labelledby="c1-w c1" data-t="watch">شاهد</a>
+      </li>
+      <li class="course ours">
+        <div class="course-text">
+          <span class="badge" data-t="ourApp">برنامجنا</span>
+          <h3 id="c2" data-t="c2"><bdi dir="ltr">Control Circuit Simulator</bdi> – برنامج محاكاة دوائر السيطرة الكهربائية</h3>
+          <span class="count" data-videos="8"><bdi dir="ltr">8</bdi> فيديوهات</span>
+        </div>
+        <a class="watch" id="c2-w" href="https://youtube.com/playlist?list=PLPzWU5e8K0s4&amp;si=IggTBIYYWpC64Hab" target="_blank" rel="noopener" aria-labelledby="c2-w c2" data-t="watch">شاهد</a>
+      </li>
+      <li class="course">
+        <div class="course-text">
+          <h3 id="c3" data-t="c3">كورس <bdi dir="ltr">PLC</bdi> – المستوى&nbsp;الأول (للمبتدئين)</h3>
+          <span class="count" data-videos="32"><bdi dir="ltr">32</bdi> فيديو</span>
+        </div>
+        <a class="watch" id="c3-w" href="https://youtube.com/playlist?list=PL62FigrKPb933XfAFnzTWot88m9ZirKhp" target="_blank" rel="noopener" aria-labelledby="c3-w c3" data-t="watch">شاهد</a>
+      </li>
+      <li class="course">
+        <div class="course-text">
+          <h3 id="c4" data-t="c4">كورس <bdi dir="ltr">PLC</bdi> – المستوى&nbsp;الثاني</h3>
+          <span class="count" data-videos="77"><bdi dir="ltr">77</bdi> فيديو</span>
+        </div>
+        <a class="watch" id="c4-w" href="https://youtube.com/playlist?list=PL62FigrKPb91ieF2sedIvkd24TxImGef8" target="_blank" rel="noopener" aria-labelledby="c4-w c4" data-t="watch">شاهد</a>
+      </li>
+      <li class="course">
+        <div class="course-text">
+          <h3 id="c5" data-t="c5">كورس <bdi dir="ltr">PLC</bdi> – المستوى&nbsp;الثالث</h3>
+          <span class="count" data-videos="93"><bdi dir="ltr">93</bdi> فيديو</span>
+        </div>
+        <a class="watch" id="c5-w" href="https://youtube.com/playlist?list=PL62FigrKPb90TChylolOVEzVY7wb_5EM7" target="_blank" rel="noopener" aria-labelledby="c5-w c5" data-t="watch">شاهد</a>
+      </li>
+      <li class="course">
+        <div class="course-text">
+          <h3 id="c6" data-t="c6"><bdi dir="ltr">AutoCAD Electrical</bdi> – المستوى&nbsp;الأول</h3>
+          <span class="count" data-videos="49"><bdi dir="ltr">49</bdi> فيديو</span>
+        </div>
+        <a class="watch" id="c6-w" href="https://youtube.com/playlist?list=PL62FigrKPb91r-z5L8RSu3Gmde7Qf1lyC" target="_blank" rel="noopener" aria-labelledby="c6-w c6" data-t="watch">شاهد</a>
+      </li>
+      <li class="course">
+        <div class="course-text">
+          <h3 id="c7" data-t="c7"><bdi dir="ltr">AutoCAD Electrical</bdi> – المستوى&nbsp;الثاني</h3>
+          <span class="count" data-videos="8"><bdi dir="ltr">8</bdi> فيديوهات</span>
+        </div>
+        <a class="watch" id="c7-w" href="https://youtube.com/playlist?list=PL62FigrKPb90cXAiieGcAf_3fGO8oXtwU" target="_blank" rel="noopener" aria-labelledby="c7-w c7" data-t="watch">شاهد</a>
+      </li>
+      <li class="course">
+        <div class="course-text">
+          <h3 id="c8" data-t="c8">كورس <bdi dir="ltr">VFD</bdi> العملي</h3>
+          <span class="count" data-videos="11"><bdi dir="ltr">11</bdi> فيديو</span>
+        </div>
+        <a class="watch" id="c8-w" href="https://youtube.com/playlist?list=PL62FigrKPb92MTUszkZfe8_Mw3cNqNhVN" target="_blank" rel="noopener" aria-labelledby="c8-w c8" data-t="watch">شاهد</a>
+      </li>
+      <li class="course">
+        <div class="course-text">
+          <h3 id="c9" data-t="c9">كورس سكادا – المستوى&nbsp;الأول</h3>
+          <span class="count" data-videos="16"><bdi dir="ltr">16</bdi> فيديو</span>
+        </div>
+        <a class="watch" id="c9-w" href="https://youtube.com/playlist?list=PL62FigrKPb91SRGAi9qlKmvgF5MD4ecoE" target="_blank" rel="noopener" aria-labelledby="c9-w c9" data-t="watch">شاهد</a>
+      </li>
+      <li class="course">
+        <div class="course-text">
+          <h3 id="c10" data-t="c10">كورس سكادا – المستوى&nbsp;الثاني</h3>
+          <span class="count" data-videos="15"><bdi dir="ltr">15</bdi> فيديو</span>
+        </div>
+        <a class="watch" id="c10-w" href="https://youtube.com/playlist?list=PL62FigrKPb90sPu_RsgkxWCbdot1-sl6B" target="_blank" rel="noopener" aria-labelledby="c10-w c10" data-t="watch">شاهد</a>
+      </li>
+      <li class="course">
+        <div class="course-text">
+          <h3 id="c11" data-t="c11">كورس <bdi dir="ltr">HMI</bdi></h3>
+          <span class="count" data-videos="14"><bdi dir="ltr">14</bdi> فيديو</span>
+        </div>
+        <a class="watch" id="c11-w" href="https://youtube.com/playlist?list=PL62FigrKPb92Joup6UoBWyJP-f6vQib9V" target="_blank" rel="noopener" aria-labelledby="c11-w c11" data-t="watch">شاهد</a>
+      </li>
+    </ul>
+    <h3 class="more-title" data-t="moreCourses">كورسات أخرى</h3>
+    <ul class="courses">
+      <li class="course">
+        <div class="course-text">
+          <h4 id="m1" data-t="m1">كورس برمجة الماكينات الصناعية</h4>
+          <span class="count" data-videos="10"><bdi dir="ltr">10</bdi> فيديوهات</span>
+        </div>
+        <a class="watch" id="m1-w" href="https://youtube.com/playlist?list=PL62FigrKPb91ALXefHUrf25S6gWMBCoT_" target="_blank" rel="noopener" aria-labelledby="m1-w m1" data-t="watch">شاهد</a>
+      </li>
+      <li class="course">
+        <div class="course-text">
+          <h4 id="m2" data-t="m2">كورس <bdi dir="ltr">Factory I/O</bdi> – المستوى&nbsp;الأول</h4>
+          <span class="count" data-videos="11"><bdi dir="ltr">11</bdi> فيديو</span>
+        </div>
+        <a class="watch" id="m2-w" href="https://youtube.com/playlist?list=PL62FigrKPb92HWwNpZjxUvlJboGT_D24l" target="_blank" rel="noopener" aria-labelledby="m2-w m2" data-t="watch">شاهد</a>
+      </li>
+      <li class="course">
+        <div class="course-text">
+          <h4 id="m3" data-t="m3">كورس <bdi dir="ltr">Factory I/O</bdi> – المستوى&nbsp;الثاني</h4>
+          <span class="count" data-videos="21"><bdi dir="ltr">21</bdi> فيديو</span>
+        </div>
+        <a class="watch" id="m3-w" href="https://youtube.com/playlist?list=PL62FigrKPb91Qhcib4dV0Qijjl20FCv4d" target="_blank" rel="noopener" aria-labelledby="m3-w m3" data-t="watch">شاهد</a>
+      </li>
+      <li class="course">
+        <div class="course-text">
+          <h4 id="m4" data-t="m4">كورس <bdi dir="ltr">PC SIMU</bdi> مع <bdi dir="ltr">S7-200</bdi></h4>
+          <span class="count" data-videos="10"><bdi dir="ltr">10</bdi> فيديوهات</span>
+        </div>
+        <a class="watch" id="m4-w" href="https://youtube.com/playlist?list=PL62FigrKPb91sUf_hN4PtfKUWp0fj8uxB" target="_blank" rel="noopener" aria-labelledby="m4-w m4" data-t="watch">شاهد</a>
+      </li>
+      <li class="course">
+        <div class="course-text">
+          <h4 id="m5" data-t="m5">كورس الأردوينو</h4>
+          <span class="count" data-videos="13"><bdi dir="ltr">13</bdi> فيديو</span>
+        </div>
+        <a class="watch" id="m5-w" href="https://youtube.com/playlist?list=PL62FigrKPb93IVuHinzIA5p_77RQn7o_p" target="_blank" rel="noopener" aria-labelledby="m5-w m5" data-t="watch">شاهد</a>
+      </li>
+      <li class="course">
+        <div class="course-text">
+          <h4 id="m6" data-t="m6">كورس أجهزة القياس الكهربائية</h4>
+          <span class="count" data-videos="7"><bdi dir="ltr">7</bdi> فيديوهات</span>
+        </div>
+        <a class="watch" id="m6-w" href="https://youtube.com/playlist?list=PL62FigrKPb901sQsKsVE-FUsEGYGJkJiR" target="_blank" rel="noopener" aria-labelledby="m6-w m6" data-t="watch">شاهد</a>
+      </li>
+    </ul>
   </section>
 
   <section class="box" aria-labelledby="soc-h">
@@ -185,7 +390,37 @@
       step3: 'ثم اضغط <span class="kbd">Run anyway</span> (التشغيل على أي حال) وأكمل التثبيت.',
       warnWhy: "يظهر هذا التحذير لأن البرنامج جديد وغير منتشر بعد، وهو آمن ومن المصدر الرسمي.",
       follow: "تابعنا وتواصل معنا",
-      footer: "© 2026 م. أحمد راضي - قناة تقنيات الهيتي"
+      footer: "© 2026 م. أحمد راضي - قناة تقنيات الهيتي",
+      learners: "المستفيدون من الكورسات",
+      teaserTitle: "تعلّم مجاناً مع كورساتنا",
+      seeAll: "شوف كل الكورسات",
+      q1: "كلاسيك كنترول",
+      q2: '<bdi dir="ltr">PLC</bdi>',
+      q3: '<bdi dir="ltr">AutoCAD Electrical</bdi>',
+      q4: "سكادا",
+      coursesTitle: "تعلّم مع كورساتنا",
+      subscribers: "مشترك",
+      subscribe: "اشترك بالقناة",
+      watch: "شاهد",
+      ourApp: "برنامجنا",
+      moreCourses: "كورسات أخرى",
+      c1: "كورس الكلاسيك كنترول",
+      c2: '<bdi dir="ltr">Control Circuit Simulator</bdi> – برنامج محاكاة دوائر السيطرة الكهربائية',
+      c3: 'كورس <bdi dir="ltr">PLC</bdi> – المستوى&nbsp;الأول (للمبتدئين)',
+      c4: 'كورس <bdi dir="ltr">PLC</bdi> – المستوى&nbsp;الثاني',
+      c5: 'كورس <bdi dir="ltr">PLC</bdi> – المستوى&nbsp;الثالث',
+      c6: '<bdi dir="ltr">AutoCAD Electrical</bdi> – المستوى&nbsp;الأول',
+      c7: '<bdi dir="ltr">AutoCAD Electrical</bdi> – المستوى&nbsp;الثاني',
+      c8: 'كورس <bdi dir="ltr">VFD</bdi> العملي',
+      c9: "كورس سكادا – المستوى&nbsp;الأول",
+      c10: "كورس سكادا – المستوى&nbsp;الثاني",
+      c11: 'كورس <bdi dir="ltr">HMI</bdi>',
+      m1: "كورس برمجة الماكينات الصناعية",
+      m2: 'كورس <bdi dir="ltr">Factory I/O</bdi> – المستوى&nbsp;الأول',
+      m3: 'كورس <bdi dir="ltr">Factory I/O</bdi> – المستوى&nbsp;الثاني',
+      m4: 'كورس <bdi dir="ltr">PC SIMU</bdi> مع <bdi dir="ltr">S7-200</bdi>',
+      m5: "كورس الأردوينو",
+      m6: "كورس أجهزة القياس الكهربائية"
     },
     en: {
       title: "Control Circuit Simulator - Download",
@@ -205,9 +440,178 @@
       step3: 'Click <span class="kbd">Run anyway</span> and finish the setup.',
       warnWhy: "This warning appears because the app is new; it is safe and comes from the official source.",
       follow: "Follow and contact us",
-      footer: "© 2026 Eng. Ahmed Radhi - Taqniyat Al-Hiti"
+      footer: "© 2026 Eng. Ahmed Radhi - Taqniyat Al-Hiti",
+      learners: "Course beneficiaries",
+      teaserTitle: "Learn for free with our courses",
+      seeAll: "See all courses",
+      q1: "Classic Control",
+      q2: "PLC",
+      q3: "AutoCAD Electrical",
+      q4: "SCADA",
+      coursesTitle: "Learn with our courses",
+      subscribers: "subscribers",
+      subscribe: "Subscribe",
+      watch: "Watch",
+      ourApp: "Our app",
+      moreCourses: "More courses",
+      c1: "Classic Control Course",
+      c2: "Control Circuit Simulator",
+      c3: "PLC Course – Level&nbsp;1 (Beginners)",
+      c4: "PLC Course – Level&nbsp;2",
+      c5: "PLC Course – Level&nbsp;3",
+      c6: "AutoCAD Electrical – Level&nbsp;1",
+      c7: "AutoCAD Electrical – Level&nbsp;2",
+      c8: "Practical VFD Course",
+      c9: "SCADA Course – Level&nbsp;1",
+      c10: "SCADA Course – Level&nbsp;2",
+      c11: "HMI Course",
+      m1: "Industrial Machine Programming",
+      m2: "Factory I/O Course – Level&nbsp;1",
+      m3: "Factory I/O Course – Level&nbsp;2",
+      m4: "PC SIMU with S7-200",
+      m5: "Arduino Course",
+      m6: "Electrical Measuring Instruments"
+    },
+    sv: {
+      title: "Control Circuit Simulator - Ladda ner",
+      description: "Ladda ner Control Circuit Simulator från Taqniyat Al-Hiti: rita elektriska styrkretsar och simulera dem direkt på datorn.",
+      logoAlt: "Logotyp för kanalen Taqniyat Al-Hiti",
+      name: "Control Circuit Simulator",
+      sub: "Taqniyat Al-Hiti",
+      lead: "Rita elektriska styrkretsar och kör dem direkt på datorn: tryckknappar, kontaktorer, tidreläer, överlastskydd, lampor, motorer och en PLC. Från kanalen Taqniyat Al-Hiti.",
+      download: "Ladda ner",
+      version: "Version",
+      downloads: "Nedladdningar",
+      windows: "Windows 10 / 11 (64-bitars)",
+      free: "Gratis demo; uppdateringar kommer automatiskt i appen.",
+      warnTitle: "Om Windows eller webbläsaren varnar",
+      step1: 'I webbläsaren (Edge / Chrome): klicka på de tre punkterna bredvid filen och sedan på <span class="kbd">Keep</span> (Behåll).',
+      step2: 'Kör filen. Om ett blått fönster visas, <span class="q">"Windows protected your PC"</span>, klicka på <span class="kbd">More info</span> (Mer information).',
+      step3: 'Klicka på <span class="kbd">Run anyway</span> (Kör ändå) och slutför installationen.',
+      warnWhy: "Varningen visas eftersom appen är ny; den är säker och kommer från den officiella källan.",
+      follow: "Följ och kontakta oss",
+      footer: "© 2026 Ing. Ahmed Radhi - Taqniyat Al-Hiti",
+      learners: "Har haft nytta av kurserna",
+      teaserTitle: "Lär dig gratis med våra kurser",
+      seeAll: "Se alla kurser",
+      q1: "Klassisk styrteknik",
+      q2: "PLC",
+      q3: "AutoCAD Electrical",
+      q4: "SCADA",
+      coursesTitle: "Lär dig med våra kurser",
+      subscribers: "prenumeranter",
+      subscribe: "Prenumerera",
+      watch: "Titta",
+      ourApp: "Vår app",
+      moreCourses: "Fler kurser",
+      c1: "Kurs i klassisk styrteknik",
+      c2: "Control Circuit Simulator",
+      c3: "PLC-kurs – nivå&nbsp;1 (nybörjare)",
+      c4: "PLC-kurs – nivå&nbsp;2",
+      c5: "PLC-kurs – nivå&nbsp;3",
+      c6: "AutoCAD Electrical – nivå&nbsp;1",
+      c7: "AutoCAD Electrical – nivå&nbsp;2",
+      c8: "Praktisk VFD-kurs",
+      c9: "SCADA-kurs – nivå&nbsp;1",
+      c10: "SCADA-kurs – nivå&nbsp;2",
+      c11: "HMI-kurs",
+      m1: "Programmering av industrimaskiner",
+      m2: "Factory I/O-kurs – nivå&nbsp;1",
+      m3: "Factory I/O-kurs – nivå&nbsp;2",
+      m4: "PC SIMU med S7-200",
+      m5: "Arduino-kurs",
+      m6: "Elektriska mätinstrument"
+    },
+    fr: {
+      title: "Control Circuit Simulator - Télécharger",
+      description: "Téléchargez Control Circuit Simulator de Taqniyat Al-Hiti : dessinez des circuits de commande électriques et simulez-les en direct sur votre PC.",
+      logoAlt: "Logo de la chaîne Taqniyat Al-Hiti",
+      name: "Control Circuit Simulator",
+      sub: "Taqniyat Al-Hiti",
+      lead: "Dessinez des circuits de commande électriques et faites-les fonctionner en direct sur votre PC : boutons-poussoirs, contacteurs, temporisateurs, relais thermiques, voyants, moteurs et un PLC. Par la chaîne Taqniyat Al-Hiti.",
+      download: "Télécharger",
+      version: "Version",
+      downloads: "Téléchargements",
+      windows: "Windows 10 / 11 (64 bits)",
+      free: "Démo gratuite ; les mises à jour arrivent automatiquement dans l'application.",
+      warnTitle: "Si Windows ou le navigateur vous avertit",
+      step1: 'Dans le navigateur (Edge / Chrome) : cliquez sur les trois points à côté du fichier, puis sur <span class="kbd">Keep</span> (Conserver).',
+      step2: 'Lancez le fichier. Si une fenêtre bleue <span class="q">"Windows protected your PC"</span> apparaît, cliquez sur <span class="kbd">More info</span> (Informations complémentaires).',
+      step3: 'Cliquez sur <span class="kbd">Run anyway</span> (Exécuter quand même) et terminez l\'installation.',
+      warnWhy: "Cet avertissement apparaît parce que l'application est récente ; elle est sûre et provient de la source officielle.",
+      follow: "Suivez-nous et contactez-nous",
+      footer: "© 2026 Ing. Ahmed Radhi - Taqniyat Al-Hiti",
+      learners: "Bénéficiaires des cours",
+      teaserTitle: "Apprenez gratuitement avec nos cours",
+      seeAll: "Voir tous les cours",
+      q1: "Commande classique",
+      q2: "PLC",
+      q3: "AutoCAD Electrical",
+      q4: "SCADA",
+      coursesTitle: "Apprenez avec nos cours",
+      subscribers: "abonnés",
+      subscribe: "S'abonner",
+      watch: "Regarder",
+      ourApp: "Notre appli",
+      moreCourses: "Autres cours",
+      c1: "Cours de commande classique",
+      c2: "Control Circuit Simulator",
+      c3: "Cours PLC – niveau&nbsp;1 (débutants)",
+      c4: "Cours PLC – niveau&nbsp;2",
+      c5: "Cours PLC – niveau&nbsp;3",
+      c6: "AutoCAD Electrical – niveau&nbsp;1",
+      c7: "AutoCAD Electrical – niveau&nbsp;2",
+      c8: "Cours pratique VFD",
+      c9: "Cours SCADA – niveau&nbsp;1",
+      c10: "Cours SCADA – niveau&nbsp;2",
+      c11: "Cours HMI",
+      m1: "Programmation de machines industrielles",
+      m2: "Cours Factory I/O – niveau&nbsp;1",
+      m3: "Cours Factory I/O – niveau&nbsp;2",
+      m4: "PC SIMU avec S7-200",
+      m5: "Cours Arduino",
+      m6: "Appareils de mesure électriques"
     }
   };
+
+  // One number for the course beneficiaries and the YouTube subscribers: "communityCount" in site.json.
+  // The value here is only shown when site.json cannot be loaded.
+  var community = 97000;
+  // Videos on the whole channel, for the teaser line: "channelVideos" in site.json (same fallback rule).
+  var channelVideos = 600;
+
+  // 97000 → "أكثر من 97 ألف" / "97K+", 1000000 → "أكثر من 1 مليون" / "1M+". Rounds down, so it stays true.
+  function communityHtml(n, lang) {
+    var million = n >= 1e6;
+    var num = million ? Math.floor(n / 1e5) / 10 : n >= 1000 ? Math.floor(n / 1000) : n;
+    if (lang !== "ar") return '<bdi dir="ltr">' + num + (million ? "M" : n >= 1000 ? "K" : "") + "+</bdi>";
+    return '<span>أكثر من <bdi dir="ltr">' + num + "</bdi>" + (million ? " مليون" : n >= 1000 ? " ألف" : "") + "</span>";
+  }
+  function showCommunity() {
+    var els = document.querySelectorAll("[data-community]");
+    for (var i = 0; i < els.length; i++) els[i].innerHTML = communityHtml(community, document.documentElement.lang);
+  }
+  // Teaser line: the number of courses is counted from the cards below.
+  function showCourseStats() {
+    var n = '<bdi dir="ltr">' + document.querySelectorAll(".course").length + "</bdi> ";
+    var v = channelVideos.toLocaleString("en-US");
+    var plus = ' • <bdi dir="ltr">' + v + "+</bdi> ";
+    document.getElementById("course-stats").innerHTML = {
+      ar: n + 'كورس • أكثر من <bdi dir="ltr">' + v + "</bdi> فيديو على القناة",
+      en: n + "courses" + plus + "videos on the channel",
+      sv: n + "kurser" + plus + "videor på kanalen",
+      fr: n + "cours" + plus + "vidéos sur la chaîne"
+    }[document.documentElement.lang];
+  }
+  function showVideoCounts() {
+    var lang = document.documentElement.lang;
+    var els = document.querySelectorAll("[data-videos]");
+    for (var i = 0; i < els.length; i++) {
+      var n = Number(els[i].getAttribute("data-videos"));
+      var word = lang === "ar" ? (n >= 3 && n <= 10 ? "فيديوهات" : "فيديو") : { en: "videos", sv: "videor", fr: "vidéos" }[lang];
+      els[i].innerHTML = '<bdi dir="ltr">' + n + "</bdi> " + word;
+    }
+  }
 
   function applyLang(lang) {
     var t = TEXT[lang];
@@ -224,9 +628,13 @@
     }
     var btns = document.querySelectorAll(".lang-switch button");
     for (var j = 0; j < btns.length; j++) btns[j].setAttribute("aria-pressed", btns[j].getAttribute("data-lang") === lang ? "true" : "false");
+    showCommunity();
+    showVideoCounts();
+    showCourseStats();
+    document.querySelector(".teaser-bar").setAttribute("aria-label", t.teaserTitle + " - " + t.seeAll);
   }
 
-  applyLang(document.documentElement.lang === "en" ? "en" : "ar");
+  applyLang(TEXT[document.documentElement.lang] ? document.documentElement.lang : "ar");
 
   document.querySelector(".lang-switch").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-lang]");
@@ -236,28 +644,49 @@
     applyLang(lang);
   });
 
-  // Installer downloads only: manual (ControlCircuitSimulator-Setup.exe) + in-app updates
+  // site.json holds the subscribers, downloads, version and channel videos; ?t= skips every cache. Until it loads, or if it fails, the page keeps
+  // the last known values written above.
+  // Downloads and version: the GitHub API then raises them to the live values when it answers. It often refuses phones
+  // (60 requests an hour per address, shared by a whole mobile network), so it never decides alone what is shown.
+  // Installers only: manual (ControlCircuitSimulator-Setup.exe) + in-app updates
   // (ControlCircuitSimulator_X.Y.Z_x64-setup.exe), all releases. Update checks (latest.json) and .sig are not counted.
   (function () {
     var el = document.getElementById("dl-count");
+    var known = Number(el.textContent.replace(/,/g, ""));
+    var live = 0;
+    var ver = document.getElementById("ver");
+    // Shows v only when it is a version newer than the one on the page.
+    var showVersion = function (v) {
+      if (!/^\d+\.\d+\.\d+$/.test(v)) return;
+      var a = v.split("."), b = ver.textContent.split(".");
+      for (var i = 0; i < 3; i++) if (+a[i] !== +b[i]) { if (+a[i] > +b[i]) ver.textContent = v; return; }
+    };
+    var valid = function (n) { return typeof n === "number" && isFinite(n) && n > 0; };
+    var show = function () { el.textContent = Math.max(known, live).toLocaleString("en-US"); };
     var isInstaller = function (n) { return n === "ControlCircuitSimulator-Setup.exe" || /^ControlCircuitSimulator_\d+\.\d+\.\d+_x64-setup\.exe$/.test(n); };
+    fetch("site.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        if (valid(j.communityCount)) { community = j.communityCount; showCommunity(); }
+        if (valid(j.channelVideos)) { channelVideos = j.channelVideos; showCourseStats(); }
+        if (valid(j.downloadCount)) { known = j.downloadCount; show(); }
+        showVersion(String(j.version || ""));
+      })
+      .catch(function () {});
     fetch("https://api.github.com/repos/techalheety/circuit-simulator-updates/releases?per_page=100", { headers: { Accept: "application/vnd.github+json" } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (rels) {
         var total = 0;
         rels.forEach(function (rel) { (rel.assets || []).forEach(function (a) { if (isInstaller(a.name)) total += a.download_count || 0; }); });
-        el.textContent = total.toLocaleString("en-US");
+        live = total;
+        show();
       })
-      .catch(function () { el.textContent = "—"; });
-  })();
-
-  // Latest version from the GitHub API (latest.json itself has no CORS headers for browsers).
-  (function () {
-    var el = document.getElementById("ver");
+      .catch(function () {});
+    // The version comes from the releases API too (latest.json itself has no CORS headers for browsers).
     fetch("https://api.github.com/repos/techalheety/circuit-simulator-updates/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (j) { el.textContent = String(j.tag_name || "").replace(/^v/, "") || "—"; })
-      .catch(function () { el.textContent = "—"; });
+      .then(function (j) { showVersion(String(j.tag_name || "").replace(/^v/, "")); })
+      .catch(function () {});
   })();
 </script>
 </body>

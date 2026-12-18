@@ -5,9 +5,23 @@
   "channelVideos": 600,
   "subscribe": {
     "prices": {
-      "monthly": 5,
-      "yearly": 40,
-      "lifetime": 100
+      "monthly": 7,
+      "yearly": 50,
+      "lifetime": 150
+    },
+    "offer": {
+      "until": "2027-01-10",
+      "prices": {
+        "monthly": 5,
+        "yearly": 40,
+        "lifetime": 100
+      },
+      "label": {
+        "en": "Launch offer",
+        "ar": "عرض الإطلاق",
+        "sv": "Lanseringserbjudande",
+        "fr": "Offre de lancement"
+      }
     },
     "ki": "3405349519",
     "zainCash": "07830016522",

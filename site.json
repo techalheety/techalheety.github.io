@@ -2,5 +2,16 @@
   "communityCount": 97000,
   "downloadCount": 5348,
   "version": "1.4.8",
-  "channelVideos": 600
+  "channelVideos": 600,
+  "subscribe": {
+    "prices": {
+      "monthly": 5,
+      "yearly": 40,
+      "lifetime": 100
+    },
+    "ki": "3405349519",
+    "zainCash": "07830016522",
+    "binanceId": "1126729061",
+    "paypal": "https://www.paypal.com/paypalme/techalheety"
+  }
 }

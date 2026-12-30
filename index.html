@@ -19,10 +19,10 @@
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   })();
 </script>
-<title>محاكي دوائر السيطرة الكهربائية - تحميل</title>
-<meta name="description" content="حمّل برنامج محاكي دوائر السيطرة الكهربائية من قناة تقنيات الهيتي: ارسم دوائر السيطرة وشغّلها مباشرة على الحاسوب.">
-<meta property="og:title" content="محاكي دوائر السيطرة الكهربائية - Control Circuit Simulator">
-<meta property="og:description" content="ارسم دوائر السيطرة وشغّلها مباشرة · Draw and simulate electrical control circuits.">
+<title>Ctrl SIMU - تحميل</title>
+<meta name="description" content="حمّل Ctrl SIMU من قناة تقنيات الهيتي: محاكي دوائر التحكم و PLC والنيوماتيك. ارسم الدوائر وشغّلها مباشرة على الحاسوب.">
+<meta property="og:title" content="Ctrl SIMU">
+<meta property="og:description" content="محاكي دوائر التحكم - تقنيات الهيتي · Control Circuit Simulator - Taqniyat Al-Hiti">
 <meta property="og:image" content="https://techalheety.github.io/logo.png">
 <link rel="icon" href="logo.png">
 <style>
@@ -36,6 +36,9 @@
     --bg: #faf7f3;
     --card: #ffffff;
     --line: #e7ded5;
+    /* The second part of the name, as in the program (its src/brandColor.ts): the lime of the logo, and its shade for white. */
+    --name-on-dark: #C9E364;
+    --name-on-light: #687D17;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -58,7 +61,9 @@
   .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
   .logo { width: 112px; height: 112px; border-radius: 22px; box-shadow: 0 6px 22px rgba(0,0,0,.35); display: block; margin: 0 auto 18px; }
   h1 { margin: 0; font-size: clamp(22px, 5.4vw, 34px); line-height: 1.35; }
-  .sub { display: block; font-size: clamp(14px, 3.6vw, 20px); font-weight: 500; color: var(--green); margin-top: 4px; }
+  .name-color { color: var(--name-on-light); }
+  .hero .name-color { color: var(--name-on-dark); }
+  .sub { display: block; font-size: clamp(14px, 3.6vw, 20px); font-weight: 500; color: #e8ddd4; margin-top: 4px; }
   .lead { max-width: 560px; margin: 14px auto 0; color: #e8ddd4; }
   .card {
     background: var(--card); border: 1px solid var(--line); border-radius: 16px;
@@ -173,7 +178,7 @@
     <button type="button" data-lang="fr" lang="fr">Français</button>
   </div>
   <img class="logo" src="logo.png" alt="" width="112" height="112">
-  <h1><span data-t="name">محاكي دوائر السيطرة الكهربائية</span><span class="sub" data-t="sub">Control Circuit Simulator</span></h1>
+  <h1><span data-t="name" dir="ltr">Ctrl <span class="name-color">SIMU</span></span><span class="sub" data-t="sub">محاكي دوائر التحكم - تقنيات الهيتي</span></h1>
   <p class="lead" data-t="lead">ارسم دوائر السيطرة الكهربائية وشغّلها مباشرة على الحاسوب: مفاتيح تشغيل وإطفاء، كونتاكتورات، مؤقتات، أوفرلود، لمبات، محركات و PLC. من قناة تقنيات الهيتي.</p>
 </header>
 
@@ -376,11 +381,11 @@
 <script>
   var TEXT = {
     ar: {
-      title: "محاكي دوائر السيطرة الكهربائية - تحميل",
-      description: "حمّل برنامج محاكي دوائر السيطرة الكهربائية من قناة تقنيات الهيتي: ارسم دوائر السيطرة وشغّلها مباشرة على الحاسوب.",
+      title: "Ctrl SIMU - تحميل",
+      description: "حمّل Ctrl SIMU من قناة تقنيات الهيتي: محاكي دوائر التحكم و PLC والنيوماتيك. ارسم الدوائر وشغّلها مباشرة على الحاسوب.",
       logoAlt: "شعار قناة تقنيات الهيتي",
-      name: "محاكي دوائر السيطرة الكهربائية",
-      sub: "Control Circuit Simulator",
+      name: 'Ctrl <span class="name-color">SIMU</span>',
+      sub: "محاكي دوائر التحكم - تقنيات الهيتي",
       lead: "ارسم دوائر السيطرة الكهربائية وشغّلها مباشرة على الحاسوب: مفاتيح تشغيل وإطفاء، كونتاكتورات، مؤقتات، أوفرلود، لمبات، محركات و PLC. من قناة تقنيات الهيتي.",
       download: "تحميل البرنامج",
       version: "الإصدار",
@@ -426,11 +431,11 @@
       m6: "كورس أجهزة القياس الكهربائية"
     },
     en: {
-      title: "Control Circuit Simulator - Download",
-      description: "Download Control Circuit Simulator by Taqniyat Al-Hiti: draw electrical control circuits and simulate them live on your PC.",
+      title: "Ctrl SIMU - Download",
+      description: "Download Ctrl SIMU by Taqniyat Al-Hiti: control circuit, PLC & pneumatics simulator. Draw circuits and run them live on your PC.",
       logoAlt: "Taqniyat Al-Hiti channel logo",
-      name: "Control Circuit Simulator",
-      sub: "Taqniyat Al-Hiti",
+      name: 'Ctrl <span class="name-color">SIMU</span>',
+      sub: "Control Circuit Simulator - Taqniyat Al-Hiti",
       lead: "Draw electrical control circuits and run them live on your PC: pushbuttons, contactors, timers, overloads, lamps, motors and a PLC. From the Taqniyat Al-Hiti channel.",
       download: "Download",
       version: "Version",
@@ -476,11 +481,11 @@
       m6: "Electrical Measuring Instruments"
     },
     sv: {
-      title: "Control Circuit Simulator - Ladda ner",
-      description: "Ladda ner Control Circuit Simulator från Taqniyat Al-Hiti: rita elektriska styrkretsar och simulera dem direkt på datorn.",
+      title: "Ctrl SIMU - Ladda ner",
+      description: "Ladda ner Ctrl SIMU från Taqniyat Al-Hiti: simulator för styrkretsar, PLC och pneumatik. Rita kretsar och kör dem direkt på datorn.",
       logoAlt: "Logotyp för kanalen Taqniyat Al-Hiti",
-      name: "Control Circuit Simulator",
-      sub: "Taqniyat Al-Hiti",
+      name: 'Ctrl <span class="name-color">SIMU</span>',
+      sub: "Simulator för styrkretsar - Taqniyat Al-Hiti",
       lead: "Rita elektriska styrkretsar och kör dem direkt på datorn: tryckknappar, kontaktorer, tidreläer, överlastskydd, lampor, motorer och en PLC. Från kanalen Taqniyat Al-Hiti.",
       download: "Ladda ner",
       version: "Version",
@@ -526,11 +531,11 @@
       m6: "Elektriska mätinstrument"
     },
     fr: {
-      title: "Control Circuit Simulator - Télécharger",
-      description: "Téléchargez Control Circuit Simulator de Taqniyat Al-Hiti : dessinez des circuits de commande électriques et simulez-les en direct sur votre PC.",
+      title: "Ctrl SIMU - Télécharger",
+      description: "Téléchargez Ctrl SIMU de Taqniyat Al-Hiti : simulateur de circuits de commande, API et pneumatique. Dessinez des circuits et faites-les fonctionner en direct sur votre PC.",
       logoAlt: "Logo de la chaîne Taqniyat Al-Hiti",
-      name: "Control Circuit Simulator",
-      sub: "Taqniyat Al-Hiti",
+      name: 'Ctrl <span class="name-color">SIMU</span>',
+      sub: "Simulateur de circuits de commande - Taqniyat Al-Hiti",
       lead: "Dessinez des circuits de commande électriques et faites-les fonctionner en direct sur votre PC : boutons-poussoirs, contacteurs, temporisateurs, relais thermiques, voyants, moteurs et un PLC. Par la chaîne Taqniyat Al-Hiti.",
       download: "Télécharger",
       version: "Version",
